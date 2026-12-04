@@ -358,6 +358,7 @@ public class ConfigManager {
 
         List<String> disabledPlugins = pSec.getKeys(false).stream()
                 .filter(key -> !key.endsWith("-Example"))
+                // A missing "enabled" flag counts as enabled.
                 .filter(key -> !pSec.getBoolean(key + ".enabled", true))
                 .toList();
         if (!disabledPlugins.isEmpty()) {
