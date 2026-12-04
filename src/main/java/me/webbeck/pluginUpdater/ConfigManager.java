@@ -173,6 +173,18 @@ public class ConfigManager {
             }
         }
 
+        if (plugin.getConfig().getBoolean("warn-disabled-on-startup", true)) {
+            List<String> disabledPlugins = new ArrayList<>();
+            for (String key : pluginsSection.getKeys(false)) {
+                if (!key.endsWith("-Example") && !pluginsSection.getBoolean(key + ".enabled", true)) {
+                    disabledPlugins.add(key);
+                }
+            }
+            if (!disabledPlugins.isEmpty()) {
+                plugin.getLogger().warning("Update checking is disabled for: " + String.join(", ", disabledPlugins));
+            }
+        }
+
         sortPluginConfig(pluginsSection);
 
         // If tracking-type is set, enforce it for all plugins

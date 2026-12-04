@@ -20,6 +20,9 @@ server-type-override: 'paper'
 # "release", "beta", "alpha", "all"
 tracking-type: 'all'
 
+# Warn about plugins with update checking disabled on startup and reload.
+warn-disabled-on-startup: true
+
 # ========================================== #
 #              Geyser Addons                 #
 # ========================================== #

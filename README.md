@@ -59,6 +59,9 @@ server-type-override: 'paper'
 # Valid: "release", "beta", "alpha", "all"
 tracking-type: 'all'
 
+# Warn about plugins with update checking disabled on startup and reload.
+warn-disabled-on-startup: true
+
 # Geyser addon management (Geyser, Floodgate, MCXboxBroadcast)
 geyser-addons:
   enabled: false
