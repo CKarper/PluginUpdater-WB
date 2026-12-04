@@ -173,17 +173,7 @@ public class ConfigManager {
             }
         }
 
-        if (plugin.getConfig().getBoolean("warn-disabled-on-startup", true)) {
-            List<String> disabledPlugins = new ArrayList<>();
-            for (String key : pluginsSection.getKeys(false)) {
-                if (!key.endsWith("-Example") && !pluginsSection.getBoolean(key + ".enabled", true)) {
-                    disabledPlugins.add(key);
-                }
-            }
-            if (!disabledPlugins.isEmpty()) {
-                plugin.getLogger().warning("Update checking is disabled for: " + String.join(", ", disabledPlugins));
-            }
-        }
+        warnAboutDisabledPlugins(pluginsSection);
 
         sortPluginConfig(pluginsSection);
 
@@ -361,6 +351,18 @@ public class ConfigManager {
             return resolution;
         }
         return CompletableFuture.completedFuture(null);
+    }
+
+    private void warnAboutDisabledPlugins(ConfigurationSection pSec) {
+        if (!plugin.getConfig().getBoolean("warn-disabled-on-startup", true)) return;
+
+        List<String> disabledPlugins = pSec.getKeys(false).stream()
+                .filter(key -> !key.endsWith("-Example"))
+                .filter(key -> !pSec.getBoolean(key + ".enabled", true))
+                .toList();
+        if (!disabledPlugins.isEmpty()) {
+            plugin.getLogger().warning("Update checking is disabled for: " + String.join(", ", disabledPlugins));
+        }
     }
 
     private void sortPluginConfig(ConfigurationSection pluginsSection) {
